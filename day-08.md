@@ -40,7 +40,7 @@ Instead of guessing addresses one by one, **Gobuster** tries a whole wordlist an
 
 ### 💭 My Thoughts
 
-This room was **easy for me**. I already practise this in my summer course for the EGPT certification and in other TryHackMe rooms.
+This room was **easy for me**. I already practise this in my summer course for the **eJPT** (eLearnSecurity Junior Penetration Tester) certification and in other TryHackMe rooms.
 
 What I liked: it shows that one forgotten file can be more dangerous than a hidden page.
 
