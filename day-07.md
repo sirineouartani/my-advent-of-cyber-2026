@@ -1,43 +1,34 @@
-# 🎄 Day 7: Dissecting the Phishing URL & Web Basics
+# 🎄 Day 7: How Websites Work & Investigating the Phishing URL
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Beginner-brightgreen)
 ![Status](https://img.shields.io/badge/Status-Completed-blue)
 ![Event](https://img.shields.io/badge/TryHackMe-Advent_of_Cyber_2026-red)
-![Topic](https://img.shields.io/badge/Focus-HTML_CSS_JS_%26_HTTP-orange)
+![Topic](https://img.shields.io/badge/Focus-Web_Basics_%26_HTTP-orange)
 
-> Day 7 zoomed in on the malicious link from the Wareville holiday lure (`https://tbfc-holiday-2026.thm/confirm`)—breaking down how browsers render pages, how domain names resolve to servers, and how HTTP requests carry data to the **GET Bandits**. ✨
-
----
-
-### 📝 Quick Summary
-
-| Section | Notes |
-| :--- | :--- |
-| **In one sentence** | This room showed how HTML, CSS, and JavaScript build web pages and how DNS and HTTP carry traffic between a browser and a malicious phishing server. |
-| **What was new for me** | Seeing how **DNS** resolves a domain name (`tbfc-holiday-2026.thm`) into an IP address (`10.10.87.42`) before any HTTP `GET` or `POST` request is even sent—and how `User-Agent` headers and status codes (`200`, `404`) appear inside raw HTTP traffic. |
-| **Where I got stuck** | Nothing tricky—just checking the source/request tabs carefully to pull the background hex color (`#fdf6e3`), resolved IP, `User-Agent` header (`Mozilla/5.0`), and status code (`200`). |
-| **Real-life example** | When investigating a suspicious login or credential-harvesting page in a SOC, checking the page source reveals what form fields collect sensitive data, while inspecting HTTP methods (`GET` vs. `POST`) and status codes shows whether users actually submitted information to the server. |
+> In Day 7, we took apart the suspicious link from the Wareville holiday email (`https://tbfc-holiday-2026.thm/confirm`) to understand how the page is built, how the browser talks to the server, and what the **GET Bandits** were trying to collect.
 
 ---
 
-### 🌐 Web Building Blocks: HTML, CSS & JavaScript
+### 🧑‍🏫 How a Web Page Is Built (The 3 Pillars)
 
-- **HTML (Structure):** Uses tags like `<html>`, `<head>`, `<body>`, `<h2>`, `<p>`, and `<img>` to organize page content and define what each element is.
-- **CSS (Presentation):** Uses style rules (such as `background-color` or `color`) to control layout, fonts, spacing, and colors—like the `#fdf6e3` background value found in the demo code.
-- **JavaScript (Behavior):** Adds dynamic actions, animations, and interactivity to modern web applications, even when a basic phishing form only needs HTML and CSS to capture submitted fields.
-
----
-
-### 📡 Behind the Scenes: DNS & HTTP
-
-1. **DNS Resolution:** Translates a readable domain name (`tbfc-holiday-2026.thm`) into a routable IP address (`10.10.87.42`) so the client knows where to connect.
-2. **HTTP / HTTPS Exchange:** Once connected, the browser sends an HTTP request—such as `GET` to load a page or `POST` to submit form data—along with headers like `User-Agent` (`Mozilla/5.0`).
-3. **Server Response:** The server replies with headers, a status code (such as `200` for OK or `404` for Not Found), and the page content over an encrypted HTTPS channel when TLS is used.
+Think of a web page like a house:
+1. **HTML (The Structure):** Uses tags (`<html>`, `<head>`, `<body>`, `<p>`, `<img>`) to put the walls and rooms in place—text, buttons, images, and form inputs.
+2. **CSS (The Style):** Acts like the paint and decoration—controlling colors, fonts, and layout using rules (for example, setting the demo page background to `#fdf6e3`).
+3. **JavaScript (The Interactivity):** Adds electricity and movement—handling animations, pop-ups, and dynamic actions. A simple phishing page doesn't even need JavaScript; HTML and CSS alone are enough to display a fake form and collect user input.
 
 ---
 
-### 🔍 Investigation Findings
+### 📡 How the Browser Talks to the Server
 
-- **Target Link:** `https://tbfc-holiday-2026.thm/confirm` (tied to the **GET Bandits** campaign).
-- **Resolved IP:** `10.10.87.42`
-- **Observed `User-Agent` & Status:** `Mozilla/5.0` with HTTP status code `200`.
+When someone clicks `https://tbfc-holiday-2026.thm/confirm`, two quick steps happen:
+- **Finding the server:** The domain `tbfc-holiday-2026.thm` resolves to the IP address `10.10.87.42`.
+- **Exchanging HTTP messages:**
+  - Opening the page sends an **HTTP `GET`** request, along with headers like `User-Agent` (`Mozilla/5.0`) that tell the server what browser is connecting.
+  - Clicking "Confirm" sends an **HTTP `POST`** request, which carries the victim's entered data straight to the attackers' server.
+  - The server replies with a status code—like **`200` (OK)** when the page loads properly, or **`404` (Not Found)** if it's missing.
+
+---
+
+### 🛡️ Why This Matters in Security
+
+Anyone can view a web page's source code and inspect its HTTP requests. By checking the HTML form fields and watching whether a button triggers a `POST` request, we can quickly see what information a phishing site is trying to steal.
