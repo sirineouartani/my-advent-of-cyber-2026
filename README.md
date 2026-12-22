@@ -2,7 +2,7 @@
 
 ![Event](https://img.shields.io/badge/TryHackMe-Advent_of_Cyber_2026-red)
 ![Role](https://img.shields.io/badge/Cybersecurity_Student-Final_Year-blue)
-![Progress](https://img.shields.io/badge/Progress-18%2F24-orange)
+![Progress](https://img.shields.io/badge/Progress-21%2F24-orange)
 ![Spoilers](https://img.shields.io/badge/Flags_%26_Answers-None-brightgreen)
 
 > Hi, I'm **Sirine**, a final-year cybersecurity student. ✨  
@@ -19,7 +19,7 @@
 
 ---
 
-### 🚀 My Progress (18 / 24 Completed)
+### 🚀 My Progress (21 / 24 Completed)
 
 | Day | Room | Difficulty | Status |
 | :---: | :--- | :---: | :---: |
@@ -41,9 +41,9 @@
 | **Day 16** | SSH Brute-Force Investigation & `auth.log` Analysis | Beginner | ✅ Done |
 | **Day 17** | Digital Forensics, Header Repair & Embedded Data Extraction | Beginner | ✅ Done |
 | **Day 18** | Living Off the Land (LOTL) & LOLBins Persistence | Intermediate | ✅ Done |
-| **Day 19** | *Coming soon...* | — | ⏳ To Do |
-| **Day 20** | *Coming soon...* | — | ⏳ To Do |
-| **Day 21** | *Coming soon...* | — | ⏳ To Do |
+| **Day 19** | Authorized Security Testing, Scope & Safe Proof of Impact | Beginner | ✅ Done |
+| **Day 20** | Offensive Recon, Banner Grabbing & Port Knocking | Intermediate | ✅ Done |
+| **Day 21** | Local Privilege Escalation & `sudo` `CVE-2025-32463` | Intermediate | ✅ Done |
 | **Day 22** | *Coming soon...* | — | ⏳ To Do |
 | **Day 23** | *Coming soon...* | — | ⏳ To Do |
 | **Day 24** | *Coming soon...* | — | ⏳ To Do |
